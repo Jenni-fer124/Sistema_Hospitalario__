@@ -1,0 +1,384 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f2f6fa;
+    color: #1c2b3e;
+    font-family: Segoe UI, Arial, sans-serif
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    background: #2467a5;
+    color: white;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600
+}
+
+.hidden {
+    display: none !important
+}
+
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px
+}
+
+.login form {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    width: min(400px, 100%);
+    box-shadow: 0 12px 45px #1b3c5b20
+}
+
+.plus {
+    background: #2467a5;
+    color: white;
+    border-radius: 12px;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    font-size: 30px
+}
+
+.login label,
+#fields label {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.login input,
+#fields input,
+#fields select,
+#fields textarea {
+    padding: 10px;
+    border: 1px solid #d5dfeb;
+    border-radius: 7px;
+    width: 100%
+}
+
+.login form button {
+    width: 100%
+}
+
+#login-error,
+#form-error {
+    color: #b33
+}
+
+.app {
+    display: flex;
+    min-height: 100vh
+}
+
+.app aside {
+    width: 230px;
+    background: #142e49;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0
+}
+
+.app aside h2 {
+    margin: 0 0 18px
+}
+
+.app nav {
+    display: grid;
+    gap: 5px
+}
+
+.app nav button {
+    text-align: left;
+    background: transparent;
+    color: #d9e7f5
+}
+
+.app nav button:hover {
+    background: #294b6d
+}
+
+.app aside #user {
+    margin-top: auto;
+    font-size: 13px
+}
+
+.secondary {
+    background: #e5edf5;
+    color: #30475e
+}
+
+.app main {
+    flex: 1;
+    min-width: 0
+}
+
+.app header {
+    background: white;
+    padding: 24px 30px;
+    border-bottom: 1px solid #e2eaf2
+}
+
+.app header small {
+    color: #7b8da1;
+    letter-spacing: 1px
+}
+
+.app header h1 {
+    margin: 5px 0
+}
+
+.app main section#content {
+    padding: 25px;
+    overflow: auto
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px
+}
+
+.card,
+.panel {
+    background: white;
+    border: 1px solid #e1e9f1;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px
+}
+
+.card span {
+    color: #71849a
+}
+
+.card strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 8px
+}
+
+.pagehead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px
+}
+
+.pagehead p {
+    color: #71849a
+}
+
+.tablewrap {
+    overflow: auto
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px
+}
+
+th,
+td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid #e8eef4;
+    white-space: nowrap
+}
+
+th {
+    background: #f7f9fb;
+    color: #667b91
+}
+
+.actions {
+    display: flex;
+    gap: 6px
+}
+
+.actions button {
+    padding: 7px 9px;
+    font-size: 12px
+}
+
+.danger {
+    background: #b83e46
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: #77899c
+}
+
+dialog {
+    border: 0;
+    border-radius: 14px;
+    width: min(570px, 95%);
+    padding: 25px;
+    box-shadow: 0 20px 60px #142e4933
+}
+
+dialog::backdrop {
+    background: #142e4970
+}
+
+#fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px
+}
+
+#fields label.full {
+    grid-column: 1/-1
+}
+
+#toast {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #183d5e;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 8px
+}
+
+#toast.show {
+    display: block
+}
+
+@media(max-width:700px) {
+    .app {
+        display: block
+    }
+
+    .app aside {
+        width: 100%
+    }
+
+    .app nav {
+        display: flex;
+        overflow: auto
+    }
+
+    .app nav button {
+        white-space: nowrap
+    }
+
+    .app aside #user {
+        margin-top: 5px
+    }
+
+    .app main section#content {
+        padding: 14px
+    }
+
+    #fields {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Estado de médicos */
+
+.estado {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.estado.activo {
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.estado.inactivo {
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+/* Mostrar / ocultar contraseña */
+
+.pass-wrap {
+  position: relative;
+  display: block;
+}
+
+.pass-wrap input {
+  padding-right: 44px;
+}
+
+.login form .eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #71849a;
+  border-radius: 8px;
+}
+
+.login form .eye:hover {
+  background: #e5edf5;
+  color: #2467a5;
+}
+
+.login form .eye:focus-visible {
+  outline: 2px solid #2467a5;
+  outline-offset: 1px;
+}
+
+.eye svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eye .ico-off {
+  display: none;
+}
+
+.eye.on .ico-on {
+  display: none;
+}
+
+.eye.on .ico-off {
+  display: block;
+}

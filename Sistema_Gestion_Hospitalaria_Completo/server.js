@@ -1,0 +1,23 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import authRoutes from './routes/auth.js';
+import apiRoutes from './routes/api.js';
+import {authenticate} from './middleware/auth.js';
+const app=express(),dir=path.dirname(fileURLToPath(import.meta.url));
+app.use(cors({origin:true}));
+app.use(express.json({limit:'1mb'}));
+app.use(express.static(path.join(dir,'public')));
+app.get('/api/health',(_req,res)=>res.json({status:'ok',service:'Sistema de Gestión Hospitalaria API'}));
+app.use('/api/auth',authRoutes);
+app.use('/api',authenticate,apiRoutes);
+app.use((req,res)=>res.status(404).json({error:`Ruta no encontrada: ${req.method} ${req.path}`}));
+app.use((error,_req,res,_next)=>{
+ console.error('Error del servidor:',error);
+ if(error instanceof SyntaxError&&'body' in error)return res.status(400).json({error:'El contenido enviado no contiene JSON válido.'});
+ res.status(500).json({error:'Error interno del servidor.'});
+});
+const port=Number(process.env.PORT||3000);
+app.listen(port,()=>console.log(`Sistema Hospitalario disponible en http://localhost:${port}`));
